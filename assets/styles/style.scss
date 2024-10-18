@@ -102,11 +102,17 @@ body {
 		@if ($maxWidthContainer>0) {
 			// max-width: toRem($maxWidthContainer);
 			@include adaptiveValue('max-width', 1644, 1000, 1920, 1231.98);
-			box-sizing: content-box;
-			margin: 0 auto;
+			& {
+				box-sizing: content-box;
+			}
+			& {
+				margin: 0 auto;
+			}
 		}
 		@if ($containerPadding>0) {
-			padding: 0 toRem(math.div($containerPadding, 2));
+			& {
+				padding: 0 toRem(math.div($containerPadding, 2));
+			}
 		}
 	}
 } @else {

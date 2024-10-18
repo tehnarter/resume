@@ -11,15 +11,16 @@
 	},
 	"devDependencies": {
 		"@nuxt/devtools": "latest",
-		"@nuxtjs/i18n": "^8.3.0",
-		"nuxt": "^3.8.2",
-		"sass": "^1.69.7",
-		"vue": "^3.3.8",
-		"vue-router": "^4.2.5"
+		"@nuxtjs/i18n": "^8.5.5",
+		"@vite-pwa/nuxt": "^0.10.5",
+		"nuxt": "^3.13.2",
+		"sass": "^1.79.5",
+		"vue": "^3.5.12",
+		"vue-router": "^4.4.5"
 	},
 	"dependencies": {
-		"gsap": "^3.12.4",
-		"nuxt-swiper": "^1.2.2",
-		"node-telegram-bot-api": "^0.66.0"
+		"gsap": "^3.12.5",
+		"node-telegram-bot-api": "^0.66.0",
+		"nuxt-swiper": "^1.2.2"
 	}
 }

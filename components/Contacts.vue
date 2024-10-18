@@ -159,7 +159,7 @@ const handleSubmit = async statusSend => {
 		margin: 70px auto;
 		padding-bottom: 50px;
 		// width: 40%;
-		@include adaptiveValue('width', 500, 350);
+
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -170,6 +170,7 @@ const handleSubmit = async statusSend => {
 			rgba(109, 125, 149, 1) 0%,
 			rgba(55, 60, 80, 0.75) 100%
 		);
+		@include adaptiveValue('width', 500, 350);
 	}
 
 	// .contacts__close

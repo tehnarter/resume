@@ -22,6 +22,7 @@ const removeClassPolicy = () => {
 </script>
 
 <template>
+	<NuxtPwaManifest />
 	<div class="wrapper">
 		<Header @changeComponent="changeComponent" :statusSend="statusSend" />
 		<main class="main">

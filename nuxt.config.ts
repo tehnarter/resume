@@ -3,21 +3,30 @@
 // nuxt.config.ts
 
 export default defineNuxtConfig({
+	ssr: true,
+	devtools: { enabled: false },
+	css: ['~/assets/styles/style.scss'],
+
 	app: {
 		head: {
 			title: 'Resume', // Заголовок вашого додатка
 			meta: [
-				{ charset: 'utf-8' },
-				{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
+				{ charset: 'utf-8' }, // Кодування символів
+				{ name: 'viewport', content: 'width=device-width, initial-scale=1' }, // Налаштування вікна перегляду для мобільних пристроїв
 				{
 					hid: 'description',
 					name: 'description',
-					content: 'Resume application',
+					content: 'Resume application', // Опис вашого додатка, що з'являється у результатах пошуку
 				},
+				// Open Graph meta tags
+				{ property: 'og:title', content: 'My Resume' }, // Заголовок для соціальних мереж
+				{ property: 'og:description', content: 'Frontend Developer' }, // Опис для соціальних мереж
+				{ property: 'og:image', content: 'web-dev.jpg' }, // Зображення для попереднього перегляду
+				{ property: 'og:url', content: 'https://resume-cv.pp.ua' }, // URL-адреса вашого контенту
 			],
 			link: [
 				// Налаштування фавікони
-				{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+				{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }, // Налаштування фавікони
 				// Додаткові іконки для різних розмірів і платформ
 				// { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
 				// { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
@@ -29,10 +38,58 @@ export default defineNuxtConfig({
 			],
 		},
 	},
-	ssr: true,
-	devtools: { enabled: false },
-	css: ['~/assets/styles/style.scss'],
-	modules: ['nuxt-swiper', '@nuxtjs/i18n'],
+
+	modules: ['nuxt-swiper', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
+
+	pwa: {
+		registerType: 'autoUpdate', //Aвтоматичне оновлення PWA при виході нової версії.
+		manifest: {
+			name: ' My Resume',
+			short_name: 'Resume',
+			description: 'My resume-cv pwa-app-nuxt',
+			display: 'standalone',
+			theme_color: '#d3e3fd',
+			background_color: '#fff',
+			icons: [
+				{
+					src: 'icon-192x192.png',
+					sizes: '192x192',
+					type: 'image/png',
+				},
+				{
+					src: 'icon-512x512.png',
+					sizes: '512x512',
+					type: 'image/png',
+				},
+			],
+			screenshots: [
+				{
+					src: 'pwa-app.jpg',
+					type: 'image/jpg',
+					sizes: '540x720',
+					form_factor: 'narrow',
+					label: 'Application',
+				},
+				{
+					src: 'pwa-web_app.jpg',
+					type: 'image/jpg',
+					sizes: '720x540',
+					form_factor: 'wide',
+					label: 'WEBApplication',
+				},
+			],
+		},
+		workbox: {
+			navigateFallback: './',
+			skipWaiting: true, // Примусове оновлення Service Worker
+			clientsClaim: true, // Примусове захоплення сторінок новим Service Worker
+		},
+		// devOptions: {
+		// 	enabled: true, // Вмикати тільки в режимі розробки
+		// 	type: 'module', // Визначте тип модуля, якщо потрібно
+		// },
+	},
+
 	i18n: {
 		langDir: 'locales',
 		strategy: 'prefix_except_default',
@@ -73,5 +130,12 @@ export default defineNuxtConfig({
 			'effect-fade',
 			'parallax',
 		],
+	},
+	vite: {
+		server: {
+			watch: {
+				usePolling: true,
+			},
+		},
 	},
 })

@@ -22,11 +22,11 @@ bot.onText(/\/start/, msg => {
 				[
 					{
 						text: 'Запустити TMA',
-						web_app: { url: 'https://ab5d-46-173-163-214.ngrok-free.app/' }, // Вказуємо URL вашого TMA
+						web_app: { url: 'https://resume-cv.pp.ua' }, // Вказуємо URL вашого TMA
 					},
 					{
 						text: 'Відкрити вебсайт',
-						url: 'https://ab5d-46-173-163-214.ngrok-free.app/',
+						url: 'https://resume-cv.pp.ua',
 					},
 				],
 				[
@@ -71,11 +71,13 @@ bot.on('callback_query', query => {
 					[
 						{
 							text: 'Запустити TMA',
-							web_app: { url: 'https://ab5d-46-173-163-214.ngrok-free.app/' }, // URL вашого TMA
+							web_app: {
+								url: 'https://resume-cv.pp.ua',
+							}, // URL вашого TMA
 						},
 						{
 							text: 'Відкрити вебсайт',
-							url: 'https://ab5d-46-173-163-214.ngrok-free.app/',
+							url: 'https://resume-cv.pp.ua',
 						},
 					],
 					[
