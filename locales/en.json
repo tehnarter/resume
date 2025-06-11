@@ -64,5 +64,8 @@
 		"text-5": "This privacy policy was last updated on 01.03.2024. We may periodically update this privacy policy, and the new edition of the Privacy Policy becomes effective upon its posting on the Internet at the address specified in this section, unless otherwise provided by the new edition of the Privacy Policy. The current version of the Privacy Policy is always available at the address https://resume-cv.pp.ua/. If there are any changes to the Privacy Policy with which the User disagrees, they must cease using the Site. The continued use of the Site constitutes acceptance and acknowledgment by the User of the respective edition of the Privacy Policy.",
 		"text-6": "If you have any questions or concerns regarding this Policy, please contact us at https://resume-cv.pp.ua/. This Privacy Policy is developed in accordance with the requirements of Ukrainian legislation on the protection of personal data and other relevant regulatory legal acts.",
 		"button": "CONFIRM"
-	}
+	},
+	"modal-title": "Hello",
+	"modal-text-1": "I'm glad you visited my page. Here you will find information about my professional experience, skills, and projects. If you have any questions or collaboration proposals, feel free to reach out.",
+	"modal-text-2": "Thank you for your interest, and I wish you a pleasant browsing experience!"
 }

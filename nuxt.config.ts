@@ -34,6 +34,7 @@ export default defineNuxtConfig({
 				// { rel: 'manifest', href: '/site.webmanifest' }
 			],
 			script: [
+				{ src: 'https://telegram.org/js/telegram-web-app.js' },
 				// Додаткові скрипти, якщо потрібно
 			],
 		},
@@ -97,26 +98,27 @@ export default defineNuxtConfig({
 		locales: [
 			{
 				code: 'ua',
-				iso: 'ua-UA',
+				language: 'uk',
 				name: 'Ukraine',
 				file: 'ua.json',
 			},
 			{
 				code: 'en',
-				iso: 'en-US',
+				language: 'en',
 				name: 'English',
 				file: 'en.json',
 			},
 			{
 				code: 'pl',
-				iso: 'pl-PL',
+				language: 'pl',
 				name: 'Poland',
 				file: 'pl.json',
 			},
 		],
 		defaultLocale: 'ua',
-		vueI18n: "fallbackLocale: 'ua'",
+		vueI18n: "fallbackLocale: 'ua' ",
 	},
+
 	swiper: {
 		// Swiper options
 		//--------------------

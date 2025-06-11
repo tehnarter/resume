@@ -143,7 +143,6 @@ const handleSubmit = async statusSend => {
 <style scoped lang="scss">
 @import '../assets/styles/style';
 .contacts {
-	display: none;
 	position: fixed;
 	z-index: 100;
 	top: 0;
@@ -152,6 +151,9 @@ const handleSubmit = async statusSend => {
 	height: 100%;
 	overflow: auto;
 	background-color: rgba(255, 255, 255, 0.1);
+	transition: all 2s ease;
+	visibility: hidden;
+	opacity: 0;
 
 	// .contacts__modal
 
@@ -270,9 +272,11 @@ const handleSubmit = async statusSend => {
 	}
 }
 .contacts.close {
-	display: none;
+	visibility: hidden;
+	opacity: 0;
 }
 .contacts.modal {
-	display: block;
+	visibility: visible;
+	opacity: 1;
 }
 </style>
