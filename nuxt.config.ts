@@ -1,143 +1,196 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
-
-// nuxt.config.ts
-
 export default defineNuxtConfig({
-	ssr: true,
-	devtools: { enabled: false },
-	css: ['~/assets/styles/style.scss'],
+  compatibilityDate: "2025-05-03",
+  typescript: {
+    shim: false,
+  },
+  ssr: false,
+  devtools: { enabled: false },
+  css: ["@/assets/styles/main.scss", "swiper/css"],
+  // vite: {
+  //   css: {
+  //     preprocessorOptions: {
+  //       scss: {
+  //         additionalData: '@use "@/assets/styles/utils" as*;',
+  //       },
+  //     },
+  //   },
+  // },
+  modules: [
+    "@nuxtjs/color-mode",
+    "@pinia/nuxt",
+    "@nuxtjs/i18n",
+    "@nuxtjs/sitemap",
+    "@nuxtjs/robots",
+    "nuxt-gtag",
+    "nuxt-swiper",
+    "@vite-pwa/nuxt",
+  ],
 
-	app: {
-		head: {
-			title: 'Resume', // Заголовок вашого додатка
-			meta: [
-				{ charset: 'utf-8' }, // Кодування символів
-				{ name: 'viewport', content: 'width=device-width, initial-scale=1' }, // Налаштування вікна перегляду для мобільних пристроїв
-				{
-					hid: 'description',
-					name: 'description',
-					content: 'Resume application', // Опис вашого додатка, що з'являється у результатах пошуку
-				},
-				// Open Graph meta tags
-				{ property: 'og:title', content: 'My Resume' }, // Заголовок для соціальних мереж
-				{ property: 'og:description', content: 'Frontend Developer' }, // Опис для соціальних мереж
-				{ property: 'og:image', content: 'web-dev.jpg' }, // Зображення для попереднього перегляду
-				{ property: 'og:url', content: 'https://resume-cv.pp.ua' }, // URL-адреса вашого контенту
-			],
-			link: [
-				// Налаштування фавікони
-				{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }, // Налаштування фавікони
-				// Додаткові іконки для різних розмірів і платформ
-				// { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-				// { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-				// { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-				// { rel: 'manifest', href: '/site.webmanifest' }
-			],
-			script: [
-				{ src: 'https://telegram.org/js/telegram-web-app.js' },
-				// Додаткові скрипти, якщо потрібно
-			],
-		},
-	},
+  site: {
+    // або вручну звідси підтягни
+    url: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
+    name: process.env.NUXT_SITE_NAME || "Default Site Name",
+  },
 
-	modules: ['nuxt-swiper', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
+  gtag: {
+    // id: "G-EFSP2Y6YBS", // 🔁 Увімкни, коли отримаєш ID від Google Analytics
+  },
 
-	pwa: {
-		registerType: 'autoUpdate', //Aвтоматичне оновлення PWA при виході нової версії.
-		manifest: {
-			name: ' My Resume',
-			short_name: 'Resume',
-			description: 'My resume-cv pwa-app-nuxt',
-			display: 'standalone',
-			theme_color: '#d3e3fd',
-			background_color: '#fff',
-			icons: [
-				{
-					src: 'icon-192x192.png',
-					sizes: '192x192',
-					type: 'image/png',
-				},
-				{
-					src: 'icon-512x512.png',
-					sizes: '512x512',
-					type: 'image/png',
-				},
-			],
-			screenshots: [
-				{
-					src: 'pwa-app.jpg',
-					type: 'image/jpg',
-					sizes: '540x720',
-					form_factor: 'narrow',
-					label: 'Application',
-				},
-				{
-					src: 'pwa-web_app.jpg',
-					type: 'image/jpg',
-					sizes: '720x540',
-					form_factor: 'wide',
-					label: 'WEBApplication',
-				},
-			],
-		},
-		workbox: {
-			navigateFallback: './',
-			skipWaiting: true, // Примусове оновлення Service Worker
-			clientsClaim: true, // Примусове захоплення сторінок новим Service Worker
-		},
-		// devOptions: {
-		// 	enabled: true, // Вмикати тільки в режимі розробки
-		// 	type: 'module', // Визначте тип модуля, якщо потрібно
-		// },
-	},
-
-	i18n: {
-		langDir: 'locales',
-		strategy: 'prefix_except_default',
-
-		locales: [
-			{
-				code: 'ua',
-				language: 'uk',
-				name: 'Ukraine',
-				file: 'ua.json',
-			},
-			{
-				code: 'en',
-				language: 'en',
-				name: 'English',
-				file: 'en.json',
-			},
-			{
-				code: 'pl',
-				language: 'pl',
-				name: 'Poland',
-				file: 'pl.json',
-			},
-		],
-		defaultLocale: 'ua',
-		vueI18n: "fallbackLocale: 'ua' ",
-	},
-
-	swiper: {
-		// Swiper options
-		//--------------------
-		prefix: 'Swiper',
-		styleLang: 'css',
-
-		modules: [
-			'autoplay',
-			'navigation',
-			'pagination',
-			'effect-fade',
-			'parallax',
-		],
-	},
-	vite: {
-		server: {
-			watch: {
-				usePolling: true,
-			},
-		},
-	},
+  app: {
+    head: {
+      title: "Resume", // Заголовок вашого додатка
+      meta: [
+        { charset: "utf-8" }, // Кодування символів
+        { name: "viewport", content: "width=device-width, initial-scale=1" }, // Налаштування вікна перегляду для мобільних пристроїв
+        {
+          name: "description",
+          content: "Resume application", // Опис вашого додатка, що з'являється у результатах пошуку
+        },
+        // Open Graph meta tags
+        { property: "og:title", content: "My Resume" }, // Заголовок для соціальних мереж
+        { property: "og:description", content: "Frontend Developer" }, // Опис для соціальних мереж
+        {
+          property: "og:image",
+          content: "https://resume-cv.pp.ua/web-dev.jpg",
+        }, // Зображення для попереднього перегляду
+        { property: "og:url", content: "https://resume-cv.pp.ua" }, // URL-адреса вашого контенту
+      ],
+      link: [
+        // Налаштування фавікони
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" }, // Налаштування фавікони
+        // Додаткові іконки для різних розмірів і платформ
+        // { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+        // { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        // { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+      ],
+      script: [
+        { src: "https://telegram.org/js/telegram-web-app.js" },
+        // Додаткові скрипти, якщо потрібно
+      ],
+    },
+  },
+  i18n: {
+    lazy: true,
+    langDir: "locales",
+    strategy: "prefix_except_default",
+    defaultLocale: "ua",
+    locales: [
+      {
+        code: "ua",
+        iso: "uk-UA",
+        file: "ua.json",
+        name: "Українська",
+      },
+      {
+        code: "en",
+        iso: "en-US",
+        file: "en.json",
+        name: "English",
+      },
+      {
+        code: "pl",
+        iso: "pl-PL",
+        file: "pl.json",
+        name: "Polski",
+      },
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "i18n_redirected",
+      alwaysRedirect: true,
+      fallbackLocale: "ua",
+    },
+  },
+  colorMode: {
+    preference: "system",
+    fallback: "light",
+    classSuffix: "",
+    storageKey: "nuxt-color-mode",
+  },
+  pwa: {
+    registerType: "autoUpdate", // Автооновлення PWA при зміні контенту
+    manifest: {
+      name: "My Resume",
+      short_name: "Resume",
+      description: "My resume-cv pwa-app-nuxt",
+      display: "standalone",
+      theme_color: "#d3e3fd",
+      background_color: "#fff",
+      icons: [
+        {
+          src: "icon-192x192.png",
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          src: "icon-512x512.png",
+          sizes: "512x512",
+          type: "image/png",
+        },
+      ],
+      screenshots: [
+        {
+          src: "pwa-app.jpg",
+          type: "image/jpg",
+          sizes: "540x720",
+          form_factor: "narrow",
+          label: "Application",
+        },
+        {
+          src: "pwa-web_app.jpg",
+          type: "image/jpg",
+          sizes: "720x540",
+          form_factor: "wide",
+          label: "WEBApplication",
+        },
+      ],
+    },
+    workbox: {
+      navigateFallback: "./",
+      skipWaiting: true,
+      clientsClaim: true,
+      globPatterns: [
+        "**/*.{js,css,html,png,jpg,svg,ico,json,woff2}",
+        // "**/_payload.json", // ✅ Потрібно для SSG:true
+        // "_nuxt/builds/**/*.json", // ✅ Якщо є
+      ],
+      globIgnores: ["**/node_modules/**/*", "sw.js", "workbox-*.js"],
+    },
+    // devOptions: {
+    //   enabled: true, //  Тестування PWA режимі розробки
+    //   type: "module", // Визначте тип модуля, якщо потрібно
+    // },
+  },
+  runtimeConfig: {
+    public: {
+      // автоматично підтягнеться з NUXT_PUBLIC_SITE_URL
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
+    },
+    // підтягнеться з NUXT_SITE_NAME, доступне лише на сервері
+    siteName: process.env.NUXT_SITE_NAME || "Default Site Name",
+  },
+  nitro: {
+    preset: "static", //"node-server" — серверний режим (SSR) | "static"— повністю статичний сайт (SSG)
+    prerender: {
+      // Вкажи тут усі маршрути, які потрібно обов’язково зберегти як HTML
+      routes: [
+        // "/", // index.html
+        // "/about", // about/index.html
+      ],
+    },
+  },
+  routeRules: {
+    "/.well-known/**": { redirect: "/" }, // або return 404
+  },
+  vite: {
+    server: {
+      watch: {
+        usePolling: true, // додаткове слідкування за файлам,для оновлення сторінки
+      },
+    },
+  },
+  devServer: {
+    host: "0.0.0.0", // дозволяє доступ з інших пристроїв у мережі
+    port: 3000,
+  },
 })

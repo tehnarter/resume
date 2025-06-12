@@ -1,0 +1,54 @@
+//Зручно для мобільних стилів, працює як "нижче 1024px"
+@mixin tablet() {
+  @media (max-width: 1023px) {
+    @content;
+  }
+}
+
+//Потрібен для стилів, які активні лише на десктопах
+
+@mixin desktop() {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+//Зручно для мобільних стилів, працює як "нижче 768px"
+@mixin mobile() {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+//Зручно для мобільних стилів, працює як "нижче 480px"
+@mixin small-mobile() {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+//Використовується для стилів, які потрібні тільки на пристроях з підтримкою hover, щоб уникати помилкових наведень на мобілках (особливо з :hover).
+
+@mixin hover() {
+  @media (hover: hover) {
+    @content;
+  }
+}
+
+//Універсальний міксин для анімацій типу "бігучий рядок" (@keyframes ticker має бути заданий окремо).
+
+@mixin ticker($time) {
+  animation: ticker $time linear infinite;
+}
+
+//Враховує найкращі сучасні практики:використання 100dvh з fallback на 100vh, а також підтримку iOS / Android браузерів.
+
+@mixin full-screen {
+  & {
+    min-height: 100vh; // базове значення для старих браузерів
+  }
+  @supports (height: 100dvh) {
+    & {
+      min-height: 100dvh; // сучасна одиниця, яка враховує браузерні панелі на мобільних
+    }
+  }
+}

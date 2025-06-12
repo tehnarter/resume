@@ -1,3 +1,5 @@
 <template>
-	<NuxtPage />
+  <NuxtPwaManifest />
+  <PwaStatus />
+  <NuxtPage />
 </template>

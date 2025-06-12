@@ -2,19 +2,32 @@
 const emit = defineEmits()
 // Емітимо подію для додавання класу в батьківському компоненті
 const openPolicy = () => {
-	emit('openPolicyClick')
+  emit("openPolicyClick")
 }
 </script>
 
 <template>
-	<footer class="footer">
-		<div class="footer__container footer-row">
-			<div class="footer__title">
-				{{ $t('footer-title') }}
-			</div>
-			<div class="footer__policy" @click="openPolicy">
-				{{ $t('footer-policy') }}
-			</div>
-		</div>
-	</footer>
+  <footer class="footer">
+    <div class="footer__container footer-row">
+      <div class="footer__title">
+        {{ $t("footer-title") }}{{ new Date().getFullYear() }}
+      </div>
+      <div class="footer__policy" @click="openPolicy">
+        {{ $t("footer-policy") }}
+      </div>
+    </div>
+  </footer>
 </template>
+<style lang="scss">
+.footer-row {
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.footer__policy {
+  cursor: pointer;
+  &:hover {
+    border-bottom: solid 1px;
+  }
+}
+</style>

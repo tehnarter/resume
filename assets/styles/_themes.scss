@@ -1,0 +1,15 @@
+// Світла тема
+.light {
+  --themes-bg: #f9fafb;
+  --themes-text: #111827;
+  --themes-card-bg: #1f2937;
+  --themes-border-color: #374151;
+}
+
+// Темна тема
+.dark {
+  --themes-bg: #111827;
+  --themes-text: #f9fafb;
+  --themes-card-bg: #ffffff;
+  --themes-border-color: #e5e7eb;
+}
