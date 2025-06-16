@@ -142,6 +142,7 @@ const handleSubmit = async (statusSend) => {
 </template>
 <style lang="scss">
 @use "@/assets/styles/utils/functions" as *;
+@use "@/assets/styles/utils/mixins" as *;
 .contacts {
   position: fixed;
   z-index: 100;
@@ -172,7 +173,8 @@ const handleSubmit = async (statusSend) => {
       rgba(109, 125, 149, 1) 0%,
       rgba(55, 60, 80, 0.75) 100%
     );
-    width: adap(350, 35, 500);
+
+    @include fluid(width, 350, 500, 375, 1440);
   }
 
   // .contacts__close
@@ -257,7 +259,8 @@ const handleSubmit = async (statusSend) => {
   &__send {
     padding: 5px 20px;
     border-radius: 5px;
-    font-family: LatoBold;
+    font-family: Roboto;
+
     background-color: rgb(238, 110, 110);
     align-self: center;
     &:hover:not(:disabled) {

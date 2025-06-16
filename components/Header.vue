@@ -1,24 +1,59 @@
 <script setup>
-import { ref } from "vue"
-const isClicked = ref(false)
-const toggleClass = () => {
-  isClicked.value = !isClicked.value
-}
-const isClickedModal = ref(false)
-const toggleModal = () => {
-  isClickedModal.value = true
-}
-// Додаємо клас при кліку в батьківському компоненті
+import { ref, onMounted, onBeforeUnmount } from "vue"
+import { useI18n } from "#imports"
 
-const removeClass = () => {
-  isClickedModal.value = false
-}
 const emit = defineEmits()
-const toggleComponent = (name) => {
-  isClicked.value = false
-  emit("changeComponent", name)
-}
 const { t: translate } = useI18n()
+
+const isBurgerOpen = ref(false)
+const burgerRef = ref(null)
+
+const isLangOpen = ref(false)
+const langRef = ref(null)
+
+const isModalOpen = ref(false)
+
+const toggleBurger = () => {
+  isBurgerOpen.value = !isBurgerOpen.value
+}
+const closeBurger = () => {
+  isBurgerOpen.value = false
+}
+const toggleLang = () => {
+  isLangOpen.value = !isLangOpen.value
+}
+
+const openModal = () => {
+  isModalOpen.value = true
+}
+const closeModal = () => {
+  isModalOpen.value = false
+}
+
+// Закриття меню при кліку зовні
+const handleClickOutside = (event) => {
+  if (burgerRef.value && !burgerRef.value.contains(event.target)) {
+    isBurgerOpen.value = false
+  }
+  if (langRef.value && !langRef.value.contains(event.target)) {
+    isLangOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener("click", handleClickOutside)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleClickOutside)
+})
+
+// Перехід на компонент — закрити меню
+const changeComponent = (name) => {
+  emit("changeComponent", name)
+  isBurgerOpen.value = false
+  isLangOpen.value = false
+}
+
 const menu = [
   { name: translate("menu[0]['name']") },
   { name: translate("menu[1]['name']") },
@@ -39,85 +74,70 @@ const menu = [
   },
 ]
 
-const isContacts = (index) => {
-  return index === 3
-}
+const isContacts = (index) => index === 3
+
 defineProps({
   statusSend: Object,
 })
-const isClickedBurger = ref(false)
-const activeBurger = () => {
-  isClickedBurger.value = !isClickedBurger.value
-}
-const closeBurger = () => {
-  isClickedBurger.value = false
-}
 </script>
 
 <template>
   <header class="header">
     <div class="header__container">
-      <div class="header__menu">
+      <div class="header__menu" ref="burgerRef">
         <div class="logo" :data-tooltip="$t('logo-tooltip')">
           <img src="/resume.svg" alt="logo" />
         </div>
-        <Burger :class="{ active: isClickedBurger }" @click="activeBurger" />
-
-        <nav
-          class="nav"
-          :class="{ active: isClickedBurger }"
-          @click="closeBurger"
-        >
+        <!-- Бургер -->
+        <Burger :class="{ active: isBurgerOpen }" @click="toggleBurger" />
+        <nav class="nav" :class="{ active: isBurgerOpen }" @click="closeBurger">
           <ul class="nav__item">
             <li v-for="(nav, index) in menu" :key="nav.name" class="nav__link">
               <div
                 class="nav__link-item"
-                v-if="!nav.dropdown !== isContacts(index)"
-                @click="toggleComponent(nav.name)"
+                v-if="!nav.dropdown && !isContacts(index)"
+                @click="changeComponent(nav.name)"
               >
                 {{ nav.name }}
               </div>
-
               <div
                 class="nav__link-item"
                 v-else-if="!nav.dropdown && isContacts(index)"
-                @click="toggleModal"
+                @click="openModal"
               >
                 {{ nav.name }}
               </div>
             </li>
           </ul>
         </nav>
-        <div v-for="(nav, index) in menu" :key="nav.name" class="long">
-          <div
-            class="long__link"
-            @click="toggleClass"
-            v-if="index === menu.length - 1"
-          >
-            {{ nav.name }}
+
+        <!-- Випадаюче меню мов -->
+        <div class="long" ref="langRef">
+          <div class="long__link" @click.stop="toggleLang">
+            {{ menu[4].name }}
             <ul
-              :class="{ column: isClicked }"
-              @click="toggleClass"
-              v-if="nav.dropdown"
               class="long__item"
+              v-if="isLangOpen"
+              :class="{ column: isLangOpen }"
             >
-              <li v-for="dd in nav.dropdown" :key="dd.name">
-                <NuxtLink :to="dd.path">
-                  {{ dd.name }}
-                </NuxtLink>
+              <li v-for="dd in menu[4].dropdown" :key="dd.name">
+                <NuxtLink :to="dd.path">{{ dd.name }}</NuxtLink>
               </li>
             </ul>
           </div>
         </div>
       </div>
+
+      <!-- Модальне вікно контактів -->
       <Contacts
-        :class="{ modal: isClickedModal }"
-        @closeModalClick="removeClass"
+        :class="{ modal: isModalOpen }"
+        @closeModalClick="closeModal"
         :statusSend="statusSend"
       />
     </div>
   </header>
 </template>
+
 <style lang="scss">
 @use "@/assets/styles/utils/mixins" as *;
 @use "@/assets/styles/utils/functions" as *;
@@ -129,7 +149,7 @@ const closeBurger = () => {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  column-gap: 5px;
+  column-gap: 15px;
 }
 .logo {
   flex-grow: 1;
@@ -193,7 +213,7 @@ const closeBurger = () => {
   white-space: nowrap;
   transition: all 0.5s ease-in;
   cursor: pointer;
-  font-size: adap(10, 2.5, 14);
+  font-size: adap(10, 2, 16);
   &:hover {
     color: rgba(206, 206, 248, 0.7);
   }

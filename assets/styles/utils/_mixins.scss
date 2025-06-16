@@ -1,3 +1,5 @@
+@use "sass:math";
+
 //Зручно для мобільних стилів, працює як "нижче 1024px"
 @mixin tablet() {
   @media (max-width: 1023px) {
@@ -51,4 +53,20 @@
       min-height: 100dvh; // сучасна одиниця, яка враховує браузерні панелі на мобільних
     }
   }
+}
+
+// Адаптивна властивість залежно від розмірів екрану
+
+// $property — CSS-властивість (наприклад, font-size)
+// $minValue — Мінімальне значення властивості (у px)
+// $maxValue — Максимальне значення властивості (у px)
+// $minViewport — Мінімальна ширина екрана
+//$maxViewport — Максимальна ширина екрана
+
+@mixin fluid($property, $minValue, $maxValue, $minViewport, $maxViewport) {
+  $slope: math.div(($maxValue - $minValue), ($maxViewport - $minViewport)) * 100;
+  $intercept: $minValue - ($slope * math.div($minViewport, 100));
+  $preferred: calc(#{$slope}vw + #{$intercept}px);
+
+  #{$property}: clamp(#{$minValue}px, #{$preferred}, #{$maxValue}px);
 }

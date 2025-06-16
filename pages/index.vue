@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from "vue"
 const isTelegramApp = ref(false)
+const { locale } = useI18n()
+const lang = locale.value
 
 onMounted(() => {
   if (
@@ -38,6 +40,15 @@ const removeClassPolicy = () => {
 const closeModTel = () => {
   isTelegramApp.value = false
 }
+const route = useRoute()
+const config = useRuntimeConfig()
+const ogUrl = `${config.public.siteUrl}${route.fullPath}`
+useHead({
+  link: [{ rel: "canonical", href: ogUrl }],
+  htmlAttrs: {
+    lang,
+  },
+})
 </script>
 
 <template>

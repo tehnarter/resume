@@ -1,3 +1,5 @@
+@use "./utils/mixins" as *;
+
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -24,20 +26,12 @@
     min-width: 0;
   }
 }
-[class*="__container"] {
-  width: 100%;
-  max-width: clamp(
-    var(--container-min, 1000px),
-    90vw,
-    var(--container-max, 1644px)
-  );
-  padding: 0
-    clamp(
-      var(--container-padding-min, 5px),
-      1vw,
-      var(--container-padding-max, 15px)
-    );
+// Адаптивний  контейнер
 
-  margin-left: auto;
-  margin-right: auto;
+[class*="__container"] {
+  margin: 0 auto;
+  box-sizing: content-box;
+  @include fluid(max-width, 1000, 1644, 1231.98, 1920);
+  @include fluid(padding-left, 5, 15, 1231.98, 1920);
+  @include fluid(padding-right, 5, 15, 1231.98, 1920);
 }

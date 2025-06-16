@@ -1,16 +1,17 @@
 <script setup>
-import { ref } from "vue"
+import { ref, onMounted } from "vue"
+
 const slides = [
   {
     id: 1,
     imageSrc: "/tech.jpg",
-    description: " NUXT3 VUE3  SCSS G-SAP VITE",
+    description: "NUXT3 VUE3 SCSS G-SAP VITE",
     path: "https://project-1.resume-cv.pp.ua",
   },
   {
     id: 2,
     imageSrc: "/food.jpg",
-    description: "VUE3  SCSS G-SAP VITE",
+    description: "VUE3 SCSS G-SAP VITE",
     path: "https://project-2.resume-cv.pp.ua",
   },
   {
@@ -22,10 +23,9 @@ const slides = [
   {
     id: 4,
     imageSrc: "/travel.jpg",
-    description: "GULP SCSS JS ",
+    description: "GULP SCSS JS",
     path: "https://project-4.resume-cv.pp.ua",
   },
-
   {
     id: 5,
     imageSrc: "/car.jpg",
@@ -35,7 +35,7 @@ const slides = [
   {
     id: 6,
     imageSrc: "/cafe.jpg",
-    description: "HTML CSS JS ",
+    description: "HTML CSS JS",
     path: "https://project-6.resume-cv.pp.ua",
   },
   {
@@ -45,17 +45,34 @@ const slides = [
     path: "https://project-7.resume-cv.pp.ua",
   },
 ]
-const currentSlideDescription = ref(slides[0].description)
 
-const onSlideChange = (swiper) => {
-  // Оновлюємо текстовий опис поточного слайда при зміні
-  currentSlideDescription.value = slides[swiper.realIndex].description
-}
+const currentSlideDescription = ref(slides[0].description)
+const swiperEl = ref(null)
+
+onMounted(() => {
+  const checkInterval = setInterval(() => {
+    if (swiperEl.value && swiperEl.value.swiper) {
+      const swiper = swiperEl.value.swiper
+
+      // Встановлюємо поточний опис при зміні слайду
+      swiper.on("slideChange", () => {
+        const index = swiper.realIndex
+        currentSlideDescription.value = slides[index].description
+      })
+
+      // Оновлюємо опис одразу після старту
+      currentSlideDescription.value = slides[swiper.realIndex].description
+
+      clearInterval(checkInterval) // вже не треба чекати
+    }
+  }, 100)
+})
 </script>
 
 <template>
   <section class="portfolio">
     <swiper-container
+      ref="swiperEl"
       :slides-per-view="1"
       :speed="3000"
       :parallax="true"
@@ -66,7 +83,6 @@ const onSlideChange = (swiper) => {
         prevEl: '.custom-swiper-button-prev',
         nextEl: '.custom-swiper-button-next',
       }"
-      @slide-change="onSlideChange"
     >
       <swiper-slide v-for="slide in slides" :key="slide.id">
         <a
@@ -115,11 +131,28 @@ const onSlideChange = (swiper) => {
         </svg>
       </div>
     </swiper-container>
-    <p class="slide-description">{{ currentSlideDescription }}</p>
+    <transition name="fade-description" mode="out-in">
+      <p class="slide-description" :key="currentSlideDescription">
+        {{ currentSlideDescription }}
+      </p>
+    </transition>
   </section>
 </template>
 
 <style scoped>
+.fade-description-enter-active,
+.fade-description-leave-active {
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.fade-description-enter-from,
+.fade-description-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
 .portfolio {
   margin-top: 50px;
 }

@@ -30,6 +30,7 @@ export default defineNuxtConfig({
     // або вручну звідси підтягни
     url: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
     name: process.env.NUXT_SITE_NAME || "Default Site Name",
+    trailingSlash: true, // шляхи з / в sitemap
   },
 
   gtag: {
@@ -101,21 +102,17 @@ export default defineNuxtConfig({
       fallbackLocale: "ua",
     },
   },
-  colorMode: {
-    preference: "system",
-    fallback: "light",
-    classSuffix: "",
-    storageKey: "nuxt-color-mode",
-  },
+
   pwa: {
-    registerType: "autoUpdate", // Автооновлення PWA при зміні контенту
+    registerType: "autoUpdate", //  "autoUpdate" Автооновлення PWA при зміні контенту
+    //"prompt" (за замовчуванням) Ручне оновлення
     manifest: {
-      name: "My Resume",
-      short_name: "Resume",
-      description: "My resume-cv pwa-app-nuxt",
+      name: "RESUME",
+      short_name: "CV",
+      description: "My resume-cv",
       display: "standalone",
       theme_color: "#d3e3fd",
-      background_color: "#fff",
+      background_color: "#46607f",
       icons: [
         {
           src: "icon-192x192.png",
@@ -147,18 +144,19 @@ export default defineNuxtConfig({
     },
     workbox: {
       navigateFallback: "./",
-      skipWaiting: true,
-      clientsClaim: true,
+      skipWaiting: true, //  true — новий SW автоматично активується після встановлення
+      clientsClaim: true, //true — новий SW захоплює всі вкладки одразу
       globPatterns: [
-        "**/*.{js,css,html,png,jpg,svg,ico,json,woff2}",
-        // "**/_payload.json", // ✅ Потрібно для SSG:true
-        // "_nuxt/builds/**/*.json", // ✅ Якщо є
+        "**/*.{js,css,html,png,jpg,svg,ico,json,woff2}", //	Файли, які треба закешувати
+        "**/_payload.json", //  Потрібно для ssr:true
+        "_nuxt/builds/**/*.json", // Якщо є
       ],
-      globIgnores: ["**/node_modules/**/*", "sw.js", "workbox-*.js"],
+      cleanupOutdatedCaches: true, //Видаляє старі кеші, які більше не потрібні
+      globIgnores: ["**/node_modules/**/*", "sw.js", "workbox-*.js"], //	Файли, які не треба кешувати
     },
     // devOptions: {
-    //   enabled: true, //  Тестування PWA режимі розробки
-    //   type: "module", // Визначте тип модуля, якщо потрібно
+    //   enabled: true, // Увімкнення SW в дев-режимі
+    //   type: "module", // Якщо твій SW використовує ES-модулі
     // },
   },
   runtimeConfig: {
@@ -170,13 +168,20 @@ export default defineNuxtConfig({
     siteName: process.env.NUXT_SITE_NAME || "Default Site Name",
   },
   nitro: {
-    preset: "static", //"node-server" — серверний режим (SSR) | "static"— повністю статичний сайт (SSG)
+    preset: "node-server", //"node-server" — серверний режим (SSR) | "static"— повністю статичний сайт (SSG)
     prerender: {
       // Вкажи тут усі маршрути, які потрібно обов’язково зберегти як HTML
       routes: [
         // "/", // index.html
         // "/about", // about/index.html
       ],
+    },
+  },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        trailingSlash: "append", // "append" або "remove" — маршрут без /
+      },
     },
   },
   routeRules: {

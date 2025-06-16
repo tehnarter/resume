@@ -24,8 +24,6 @@ html {
     sans-serif,
     "Apple Color Emoji",
     "Segoe UI Emoji";
-  background-color: var(--background, #fff);
-  color: var(--text-color, #000);
 }
 
 body {
@@ -86,10 +84,4 @@ table {
 ul,
 ol {
   list-style: none;
-}
-
-/* Текстове виділення */
-::selection {
-  background-color: var(--selection-bg, #b3d4fc);
-  color: var(--selection-color, #000);
 }

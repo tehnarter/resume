@@ -3,15 +3,24 @@
 
 :root {
   --viewport: 1920; // ширина макета в px
-  --font-main: "Roboto", sans-serif;
-  --base-font-size: 16; //базовий розмір шрифту  у пікселях
-  --color-primary: #000;
-  --color-accent: #ff5c00;
   --container-padding-max: 15px;
   --container-padding-min: 5px;
   --container-max: 1644px;
   --container-min: 1000px;
+  @include mobile {
+    --viewport: 375;
+  }
+}
 
+// fonts
+:root {
+  --font-main: "Roboto", sans-serif;
+  --base-font-size: 16; //базовий розмір шрифту  у пікселях
+}
+
+// colors
+:root {
+  --color-primary: #000;
   --color-text: #fff;
   --bg: linear-gradient(
     to right,
@@ -19,19 +28,7 @@
     rgba(2, 2, 24, 0.98) 7%,
     rgba(67, 98, 133, 0.75) 100%
   );
-
-  @include mobile {
-    --viewport: 375;
-  }
 }
-
-// fonts
-
-// :root {
-// --font: "HelveticaNeueCyr-Roman";
-// --font-light: "HelveticaNeueCyr-Light";
-// }
-
 // transitions
 
 // :root {
@@ -39,11 +36,4 @@
 // --transition-fast: 0.3 ease-in-out;
 // --transition-slow: 0.8s ease-in-out;
 // --default-ease: cubic-bezier(0.24, 1, 0.36, 1);
-// }
-
-// colors
-
-// :root {
-// --c-pure-black: #000000;
-// --c-pure-white: #ffffff;
 // }
