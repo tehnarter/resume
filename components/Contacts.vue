@@ -235,6 +235,7 @@ const handleSubmit = async (statusSend) => {
   &__name {
     border-radius: 2px;
     background: #fff;
+     color:#3a3838;
     &:focus {
       box-shadow: 0px 0px 5px 1px #ffffff;
     }
@@ -243,6 +244,7 @@ const handleSubmit = async (statusSend) => {
   &__email {
     border-radius: 2px;
     background: #fff;
+    color:#3a3838;
     &:focus {
       box-shadow: 0px 0px 5px 1px #ffffff;
     }
@@ -251,6 +253,7 @@ const handleSubmit = async (statusSend) => {
     border-radius: 2px;
     background: #fff;
     height: 100px;
+    color:#3a3838;
     &:focus {
       box-shadow: 0px 0px 5px 1px #ffffff;
     }

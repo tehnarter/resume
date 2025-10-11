@@ -15,7 +15,7 @@
   justify-content: flex-end;
   width: 20px;
   height: 12px;
-  @media (min-width: 768px) {
+  @media (min-width: 768.9px) {
     display: none;
   }
 }

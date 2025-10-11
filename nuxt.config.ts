@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   typescript: {
     shim: false,
   },
-  ssr: false,
+  ssr: true,
   devtools: { enabled: false },
   css: ["@/assets/styles/main.scss", "swiper/css"],
   // vite: {
@@ -38,6 +38,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+      baseURL: "/",
     head: {
       title: "Resume", // Заголовок вашого додатка
       meta: [
@@ -143,12 +144,12 @@ export default defineNuxtConfig({
       ],
     },
     workbox: {
-      navigateFallback: "./",
+      navigateFallback: "/",
       skipWaiting: true, //  true — новий SW автоматично активується після встановлення
       clientsClaim: true, //true — новий SW захоплює всі вкладки одразу
       globPatterns: [
         "**/*.{js,css,html,png,jpg,svg,ico,json,woff2}", //	Файли, які треба закешувати
-        "**/_payload.json", //  Потрібно для ssr:true
+       // "**/_payload.json", //  Потрібно для ssr:true
         "_nuxt/builds/**/*.json", // Якщо є
       ],
       cleanupOutdatedCaches: true, //Видаляє старі кеші, які більше не потрібні
@@ -166,6 +167,7 @@ export default defineNuxtConfig({
     },
     // підтягнеться з NUXT_SITE_NAME, доступне лише на сервері
     siteName: process.env.NUXT_SITE_NAME || "Default Site Name",
+    telegramBotToken: process.env.TELEGRAM_BOT_TOKEN,
   },
   nitro: {
     preset: "node-server", //"node-server" — серверний режим (SSR) | "static"— повністю статичний сайт (SSG)
@@ -176,6 +178,7 @@ export default defineNuxtConfig({
         // "/about", // about/index.html
       ],
     },
+
   },
   experimental: {
     defaults: {
