@@ -6,61 +6,68 @@ const slides = [
     id: 1,
     imageSrc: "/sneakers.jpg",
     description: "NUXT4 SSR NODE-SERVER",
-    path: "https://project-1.resume-cv.pp.ua",
+    path: "https://sneakers.infoo.tech",
   },
   {
     id: 2,
     imageSrc: "/kordon.jpg",
     description: "NUXT3 PHP SQL",
-    path: "https://project-2.resume-cv.pp.ua",
+    path: "https://kordon.pp.ua",
   },
   {
     id: 3,
+    imageSrc: "/cosmetics.jpg",
+    description: "NUXT4 TS I18N ",
+    path: "https://project-12.resume-cv.pp.ua",
+  },
+  {
+    id: 4,
     imageSrc: "/tg-bot.jpg",
     description: "JS WEBHOOK SQL",
     path: "https://project-3.resume-cv.pp.ua",
   },
-  {
-    id: 4,
-    imageSrc: "/mobile.jpg",
-    description: "NUXT3 TAILWINDCSS G-SAP VITE",
-    path: "https://project-4.resume-cv.pp.ua",
-  },
+
   {
     id: 5,
+    imageSrc: "/mobile.jpg",
+    description: "NUXT3 TAILWINDCSS G-SAP VITE",
+    path: "https://mobile.infoo.tech",
+  },
+  {
+    id: 6,
     imageSrc: "/tech.jpg",
     description: "NUXT3 SCSS G-SAP VITE",
     path: "https://project-5.resume-cv.pp.ua",
   },
   {
-    id: 6,
+    id: 7,
     imageSrc: "/food.jpg",
     description: "VUE3 SCSS G-SAP VITE",
     path: "https://project-6.resume-cv.pp.ua",
   },
   {
-    id: 7,
+    id: 8,
     imageSrc: "/polar.jpg",
     description: "GULP SCSS JS WORDPRESS PHP",
     path: "https://project-7.resume-cv.pp.ua",
   },
-   {
-    id: 8,
+  {
+    id: 9,
     imageSrc: "/travel.jpg",
     description: "GULP SCSS JS",
     path: "https://project-8.resume-cv.pp.ua",
   },
-   {
-    id: 9,
+  {
+    id: 10,
     imageSrc: "/car.jpg",
     description: "HTML CSS JS",
     path: "https://project-9.resume-cv.pp.ua",
   },
-   {
-    id: 10,
+  {
+    id: 11,
     imageSrc: "/rest.jpg",
     description: "HTML CSS",
-    path: "https://project-10.resume-cv.pp.ua",
+    path: "https://project-11.resume-cv.pp.ua",
   },
 ]
 
